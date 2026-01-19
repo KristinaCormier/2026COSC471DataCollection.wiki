@@ -311,3 +311,7 @@
 - Acceptance criteria provide testable conditions for story completion
 - Priority classification helps guide sprint planning
 - Some stories may need to be further decomposed into smaller tasks during sprint planning
+
+## References
+
+This document was initially generated using GitHub Copilot based on the project description, and previous team projects as context (16, 01, 2026).
