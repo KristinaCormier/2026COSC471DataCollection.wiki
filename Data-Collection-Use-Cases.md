@@ -38,7 +38,7 @@
 
 ---
 
-## Main Success Scenario
+### Main Success Scenario
 
 1. Scheduler triggers the stock price extraction process for configured symbols (AAPL, AMD, AMZN, etc.).
 2. System retrieves API credentials for the selected data source from secure storage.
@@ -57,7 +57,7 @@
 
 ---
 
-## Extensions (Alternative Flows)
+### Extensions (Alternative Flows)
 
 **1a. API returns partial data (incomplete date range):**
 1. System detects missing dates in the returned data.
@@ -159,7 +159,7 @@
 
 ---
 
-## Special Requirements
+### Special Requirements
 
 - **Performance:** Extract 30 years of historical data for multiple symbols within reasonable time (may require batching and backoff).
 - **Reliability:** Must handle transient failures gracefully with retry logic and state recovery.
@@ -172,7 +172,7 @@
 
 ---
 
-## Technology and Data Variations List
+### Technology and Data Variations List
 
 - **3a. API endpoints vary by provider:** Yahoo Finance, Alpha Vantage, IEX Cloud, etc. Each has different schema and rate limits.
 - **4a. Data format variations:** 
@@ -190,7 +190,7 @@
 
 ---
 
-## Frequency of Occurrence
+### Frequency of Occurrence
 
 - **Initial bulk load:** Once (30 years of historical data) - may take days/weeks.
 - **Ongoing updates:** Daily or multiple times per day (new trading data after market close).
@@ -198,7 +198,7 @@
 
 ---
 
-## Open Issues
+### Open Issues
 
 - What is the acceptable time window to complete 30-year historical backfill? (impacts batch size and retry strategy)
 - How should API rate limits be managed across multiple data sources?
@@ -240,7 +240,7 @@
 
 ---
 
-## Main Success Scenario
+### Main Success Scenario
 
 1. Scheduler triggers index data extraction process.
 2. System retrieves API credentials for index data sources.
@@ -255,7 +255,7 @@
 
 ---
 
-## Extensions
+### Extensions
 
 **2a. Different APIs provide different index data:**
 1. Yahoo Finance provides Dow Jones data.
@@ -269,7 +269,7 @@
 
 ---
 
-## Frequency of Occurrence
+### Frequency of Occurrence
 
 - Daily, synchronized with stock price extraction.
 
@@ -302,7 +302,7 @@
 
 ---
 
-## Main Success Scenario
+### Main Success Scenario
 
 1. Scheduler triggers commodity data extraction.
 2. System fetches crude oil prices from configured commodity API.
@@ -313,7 +313,7 @@
 
 ---
 
-## Extensions
+### Extensions
 
 **2a. Commodity prices are provided with different time intervals:**
 1. Crude oil: daily data.
@@ -322,7 +322,7 @@
 
 ---
 
-## Frequency of Occurrence
+### Frequency of Occurrence
 
 - Daily or multiple times per day (commodity markets operate continuously).
 
@@ -355,7 +355,7 @@
 
 ---
 
-## Main Success Scenario
+### Main Success Scenario
 
 1. Scheduler triggers Treasury bond data extraction.
 2. For each Treasury term (13-Week, 5-Year, 10-Year):
@@ -366,7 +366,7 @@
 
 ---
 
-## Extensions
+### Extensions
 
 **2a. Treasury data updated on different schedules:**
 1. 13-Week Treasury: weekly updates.
@@ -375,7 +375,7 @@
 
 ---
 
-## Frequency of Occurrence
+### Frequency of Occurrence
 
 - Multiple times weekly or daily, depending on Treasury data availability.
 
@@ -410,7 +410,7 @@
 
 ---
 
-## Main Success Scenario
+### Main Success Scenario
 
 1. System Administrator accesses configuration management interface.
 2. Administrator selects "Data Sources" section.
@@ -435,7 +435,7 @@
 
 ---
 
-## Extensions
+### Extensions
 
 **5a. Data source requires OAuth authentication:**
 1. Administrator selects OAuth authentication type.
@@ -471,7 +471,7 @@
 
 ---
 
-## Special Requirements
+### Special Requirements
 
 - **Security:** API credentials must be encrypted at rest and in transit. No credentials logged in plaintext.
 - **Usability:** Configuration interface must be intuitive; no direct file editing required.
@@ -481,7 +481,7 @@
 
 ---
 
-## Technology and Data Variations List
+### Technology and Data Variations List
 
 - **5a. API credential types:**
   - API Key (header, query parameter).
@@ -495,7 +495,7 @@
 
 ---
 
-## Frequency of Occurrence
+### Frequency of Occurrence
 
 - Infrequent (new data sources or credentials updated quarterly/annually).
 - On-demand when new symbols needed or API provider changes.
@@ -532,7 +532,7 @@
 
 ---
 
-## Main Success Scenario
+### Main Success Scenario
 
 1. System Administrator accesses scheduling interface.
 2. Administrator reviews current extraction schedule:
@@ -560,7 +560,7 @@
 
 ---
 
-## Extensions
+### Extensions
 
 **4a. Administrator wants to manually trigger extraction:**
 1. Administrator selects extraction job and chooses "Run Now".
@@ -603,7 +603,7 @@
 
 ---
 
-## Special Requirements
+### Special Requirements
 
 - **Reliability:** Scheduled jobs must run reliably; system should have redundancy/failover.
 - **Alerting:** Failures must trigger immediate notifications to appropriate team members.
@@ -614,7 +614,7 @@
 
 ---
 
-## Technology and Data Variations List
+### Technology and Data Variations List
 
 - **1a. Scheduling mechanisms:**
   - Cron jobs (Linux/Unix).
@@ -629,7 +629,7 @@
 
 ---
 
-## Frequency of Occurrence
+### Frequency of Occurrence
 
 - Configuration: Infrequent (monthly/quarterly).
 - Monitoring: Continuous (daily checks by team).
@@ -669,7 +669,7 @@
 
 ---
 
-## Main Success Scenario
+### Main Success Scenario
 
 1. After extraction completes, validation process automatically begins.
 2. System defines validation rules for each data type:
@@ -699,7 +699,7 @@
 
 ---
 
-## Extensions
+### Extensions
 
 **3a. Validation rules need to be updated:**
 1. Data Collection Team identifies new validation requirement (e.g., price doesn't exceed threshold).
@@ -733,7 +733,7 @@
 
 ---
 
-## Special Requirements
+### Special Requirements
 
 - **Accuracy:** Validation rules must be precise and aligned with Data Warehouse Team requirements.
 - **Completeness:** All known data quality issues should be caught by validation rules.
@@ -744,7 +744,7 @@
 
 ---
 
-## Technology and Data Variations List
+### Technology and Data Variations List
 
 - **2a. Validation rule types:**
   - Range checks (value between min/max).
@@ -760,7 +760,7 @@
 
 ---
 
-## Frequency of Occurrence
+### Frequency of Occurrence
 
 - Every extraction (daily or multiple times daily).
 - On-demand when new validation rules added or data issues discovered.
@@ -862,3 +862,6 @@ graph TB
 | Troubleshooting | Dev Team | Error logs | Root cause analysis, fixes | Logs, API documentation |
 | Handoff to DW Team | Admin | Validated data | Staging tables ready | Documentation, data catalog |
 
+## References
+
+This document was initially generated using GitHub Copilot based on a use case template, the project description, and previous team projects and context (16, 01, 2026).
