@@ -1,30 +1,32 @@
 # User Stories - Algorithmic Trading & ML Forecasting System
 
 ### US-01: Access Historical Financial Data
-**As a** machine learning engineer  
-**I want** to query historical financial time series data from the data warehouse  
-**So that** I can train and test ML models for price forecasting
+**As the** data collection group
+**I want** to query historical financial time series data from the web API FMP (financial modeling prep)
+**So that** I can extract load and transform that data
 
 **Acceptance Criteria:**
-- API endpoint provides access to historical trading data
-- Support for date range filtering
-- Support for specific ticker/symbol queries
-- Returns data in ML-friendly format (JSON, CSV)
+
+- [ ] API endpoint provides access to historical trading data
+- [ ] Support for date range filtering
+- [ ] Support for specific ticker/symbol queries
+- [ ] Returns data in CSV format
+- [ ] Logging of errors written to file extract_errors
 
 ---
 
 ## ELT Process & Automation
 
-### US-02: Automated Data Extraction
-**As a** system administrator  
-**I want** automated scripts to extract financial data from public APIs  
-**So that** the data warehouse always has the latest market data without manual intervention
+### US-02: Automated Insertion Into Staging tables
+**As the** data collection team
+**I want** automated scripts to Load the data into the staging tables
+**So that** the data is ready for patching
 
 **Acceptance Criteria:**
-- Python/Bash scripts pull data from public financial APIs
-- Configurable API endpoints and data sources
-- Error handling and retry logic for failed requests
-- Logging of extraction activities
+
+- [ ] Bash script that insert the CSV data into the staging tables
+- [ ] Error handling and retry logic for any/all insertion errors
+- [ ] Logging of errors written to file staging_errors
 
 ---
 
@@ -41,16 +43,15 @@
 
 ---
 
-### US-04: Automated Data Loading
-**As a** system administrator  
-**I want** transformed data to be automatically loaded into the data warehouse  
-**So that** analysts always have access to the most recent financial data
+### US-04: Automated Data Loading and Transformation
+**As the** data collection team
+**I want** patched data to be automatically loaded into the Model Features Table
+**So that** the data is ready for the Machine Learning Model (ML)
 
 **Acceptance Criteria:**
-- Data loaded into warehouse following transformation
-- Incremental updates (not full reload each time)
-- Transaction integrity maintained
-- Load status and metrics are logged
+
+- [ ] The model features table contains aggregated data from 5 min to 1 hour per row
+- [ ] Errors are logged to a file model_features_errors
 
 ---
 
@@ -124,15 +125,16 @@
 ## Data Quality & Validation
 
 ### US-10: Data Quality Validation
-**As a** data analyst  
-**I want** automated validation of incoming data quality  
-**So that** I can trust the data used for analysis and ML training
+**As the** data collection team
+**I want** automated validation of incoming data quality
+**So that** the model has high quality data for the prediction
 
 **Acceptance Criteria:**
-- Validation rules for expected data ranges and formats
-- Detection of missing or null values
-- Flagging of anomalous data points
-- Quality metrics dashboard
+
+- [ ] Validation rules for expected data ranges and formats
+- [ ] Detection of missing or null values
+- [ ] Flagging of anomalous data points
+- [ ] Logging of errors to a file
 
 ---
 
