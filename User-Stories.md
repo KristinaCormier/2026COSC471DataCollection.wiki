@@ -36,10 +36,11 @@
 **So that** data is consistent, clean, and ready for analysis
 
 **Acceptance Criteria:**
-- Transformation rules applied to raw API data
-- Data validation and cleaning processes
-- Handles missing or malformed data gracefully
-- Transformation logic is maintainable and documented
+
+- [ ] Transformation rules applied to raw API data
+- [ ] Data validation and cleaning processes
+- [ ] Handles missing or malformed data gracefully
+- [ ] Transformation logic is maintainable and documented
 
 ---
 
